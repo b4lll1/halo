@@ -1,0 +1,24 @@
+appId: com.umeraamir.halo
+productName: Halo
+directories:
+  buildResources: build
+  output: dist
+files:
+  - 'out/**/*'
+  - package.json
+extraResources:
+  - from: resources
+    to: resources
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: build/icon.ico
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  artifactName: ${productName}-Setup-${version}.${ext}
+mac:
+  target: dmg
+  icon: build/icon.png
